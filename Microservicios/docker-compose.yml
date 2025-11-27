@@ -1,0 +1,33 @@
+version: '3.9'
+
+services:
+  usuarios:
+    build: ./usuarios
+    container_name: usuarios_python
+    ports:
+      - "8001:8001"
+
+  citas:
+    build: ./citas
+    container_name: citas_java
+    ports:
+      - "8002:8002"
+
+  planes:
+    build: ./planes
+    container_name: microservicio_planes
+    ports:
+      - "8003:8003"
+  
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend_react
+    ports:
+      - "3000:80" 
+    depends_on:
+      - usuarios
+      - citas
+      - planes
+
+  

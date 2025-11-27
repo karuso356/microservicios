@@ -1,0 +1,15 @@
+FROM golang:1.22
+
+WORKDIR /app
+
+RUN go env -w CGO_ENABLED=1
+
+COPY . .
+
+RUN go mod download
+
+RUN go build -o app
+
+EXPOSE 8003
+
+CMD ["./app"]
